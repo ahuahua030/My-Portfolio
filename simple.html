@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#faf7ef" />
+<link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+<meta name="description" content="王心蕊的作品集（简明版）：实践项目、科研项目、活动参与、个人创作。" />
+<title>作品集 · 简明版</title>
+<style>
+  :root{
+    --paper:#faf7ef;
+    --ink:#2b322e;
+    --soft:#6b766f;
+    --line:#e3ddd0;
+    --accent:#4f6f5b;
+    --accent-soft:#8aa795;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    font-size:15px;line-height:1.9;-webkit-font-smoothing:antialiased;
+  }
+  .page{max-width:860px;margin:0 auto;padding:0 28px 80px}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid #4f6f5b55}
+  a:hover{border-bottom-color:var(--accent)}
+
+  /* 顶部 */
+  header.masthead{padding:56px 0 30px;border-bottom:1px solid var(--line)}
+  .top-row{display:flex;align-items:flex-start;gap:18px;justify-content:space-between}
+  .brandmark{font-size:26px;letter-spacing:.02em;line-height:1;color:var(--accent)}
+  .top-actions{display:flex;gap:10px;flex:none;padding-top:4px}
+  .pill{
+    display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:999px;
+    font-size:12.5px;color:var(--soft);background:#fffdf8;border-bottom-width:1px;
+  }
+  .pill:hover{color:var(--accent);border-color:var(--accent-soft)}
+  h1.title{
+    font-family:"Songti SC","Noto Serif SC",serif;font-weight:600;
+    font-size:44px;line-height:1.25;margin:16px 0 10px;letter-spacing:.01em;
+  }
+  .subtitle{font-size:12px;letter-spacing:.18em;color:var(--accent);text-transform:uppercase}
+  .lead{margin:22px 0 0;color:#3d4742;max-width:640px}
+  .contact{margin-top:18px;font-size:13px;color:var(--soft);display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
+  .contact a{margin-right:18px}
+
+  /* 目录 */
+  nav.toc{
+    position:sticky;top:0;z-index:5;background:#faf7ef;border-bottom:1px solid var(--line);margin:0 0 10px;
+  }
+  nav.toc ul{display:flex;flex-wrap:wrap;gap:6px 26px;list-style:none;margin:0;padding:12px 0}
+  nav.toc a{font-size:13px;color:var(--soft);border:0}
+  nav.toc a:hover{color:var(--accent)}
+  nav.toc b{font-weight:600;color:var(--accent);margin-right:6px;font-variant-numeric:tabular-nums}
+
+  /* 章节 */
+  section.module{padding:46px 0 6px;border-top:1px solid var(--line);scroll-margin-top:62px}
+  section.module:first-of-type{border-top:0}
+  .module-head{display:flex;align-items:baseline;gap:16px;margin-bottom:6px}
+  .module-no{
+    font-family:"Songti SC",serif;font-size:40px;line-height:1;color:var(--accent-soft);
+    font-variant-numeric:tabular-nums;
+  }
+  .module-head h2{
+    font-family:"Songti SC","Noto Serif SC",serif;font-weight:600;font-size:24px;margin:0;
+  }
+  .module-intro{color:var(--soft);font-size:13.5px;margin:2px 0 26px 56px}
+
+  /* 条目 */
+  article.item{padding:26px 0 30px;border-top:1px dashed var(--line)}
+  article.item:first-of-type{border-top:0}
+  .item-head{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+  .item-no{font-size:12px;color:var(--accent-soft);font-variant-numeric:tabular-nums;letter-spacing:.1em}
+  .item-head h3{
+    font-family:"Songti SC","Noto Serif SC",serif;font-weight:600;font-size:20px;margin:0;line-height:1.5;
+  }
+  .kicker{font-size:12px;color:var(--soft);letter-spacing:.02em}
+  .summary{margin:8px 0 0;color:#3a443f}
+  .result{display:inline-block;margin-left:10px;padding:1px 9px;border-radius:999px;background:#eef2ea;color:var(--accent);font-size:11.5px}
+
+  .facts{display:flex;flex-wrap:wrap;gap:10px 34px;margin:16px 0 4px}
+  .fact{min-width:88px}
+  .fact strong{display:block;font-family:"Songti SC",serif;font-size:21px;font-weight:600;color:var(--accent);line-height:1.4}
+  .fact span{font-size:11.5px;color:var(--soft)}
+
+  .chapters{list-style:none;margin:18px 0 4px;padding:0;
+    columns:2;column-gap:34px;}
+  .chapters li{break-inside:avoid;margin:0 0 16px;padding-left:26px;position:relative}
+  .chapters li::before{
+    content:attr(data-n);position:absolute;left:0;top:0;font-size:11px;color:var(--accent-soft);
+    font-variant-numeric:tabular-nums;
+  }
+  .chapters h4{margin:0 0 3px;font-size:13.5px;font-weight:600;letter-spacing:.02em;color:#33403a}
+  .chapters p{margin:0;font-size:13.5px;color:#4b564f;line-height:1.85}
+
+  .shots{display:grid;gap:10px;margin:22px 0 4px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+  .shots.single{grid-template-columns:minmax(0,560px)}
+  figure{margin:0}
+  figure img{display:block;width:100%;height:auto;border-radius:6px;background:#ece7db}
+  figcaption{font-size:11.5px;color:var(--soft);margin-top:5px}
+
+  .item-foot{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:14px;font-size:12.5px}
+  .note{font-size:11.5px;color:var(--soft);margin-top:10px}
+
+  footer.colophon{margin-top:60px;padding-top:24px;border-top:1px solid var(--line);
+    display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;font-size:12.5px;color:var(--soft)}
+  .back{font-size:12.5px}
+
+  @media (max-width:700px){
+    .page{padding:0 18px 60px}
+    h1.title{font-size:30px}
+    .module-intro{margin-left:0}
+    .chapters{columns:1}
+    .shots{grid-template-columns:1fr 1fr;gap:8px}
+    .shots.single{grid-template-columns:1fr}
+    .top-row{flex-direction:column;gap:12px}
+  }
+  @media print{
+    nav.toc,.top-actions,.back{display:none}
+    body{background:#fff}
+    article.item{page-break-inside:avoid}
+  }
+</style>
+  <script type="module" crossorigin src="./assets/simple-Buw0lzCR.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/content-Bd6GXqb9.js">
+</head>
+<body>
+<div class="page">
+  <header class="masthead">
+    <div class="top-row">
+      <div>
+        <span class="brandmark" id="brand">t·</span>
+      </div>
+      <div class="top-actions">
+        <a class="pill" href="./index.html">去看互动版 ↗</a>
+        <a class="pill" href="javascript:window.print()">打印 / 存 PDF</a>
+      </div>
+    </div>
+    <h1 class="title" id="title">作品集</h1>
+    <div class="subtitle" id="subtitle"></div>
+    <p class="lead" id="lead"></p>
+    <div class="contact" id="contact"></div>
+  </header>
+
+  <nav class="toc" aria-label="目录"><ul id="toc"></ul></nav>
+
+  <main id="content"></main>
+
+  <footer class="colophon">
+    <span id="footnote"></span>
+    <a class="back" href="./index.html">← 回到互动版</a>
+  </footer>
+</div>
+
+</body>
+</html>
